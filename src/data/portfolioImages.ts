@@ -13,7 +13,7 @@ export const PORTFOLIO_IMAGE_URLS: Record<string, string> = {
 
   // Digital Marketing Projects (CineVerse Theater Website)
   cineverse_project_showcase:
-    'https://vmorqxhwnihibbjgfpuo.supabase.co/storage/v1/object/public/anushiya%20portfolio/cinevere%20img/cineverse%20website%20front.jpeg',
+    'https://vmorqxhwnihibbjgfpuo.supabase.co/storage/v1/object/public/anushiya%20portfolio/cinevere%20img/cineversefront.jpeg',
 
   // Market Research & Competitor Analysis (Single Combined Image)
   market_research_competitor_analysis:
@@ -37,7 +37,7 @@ export const PORTFOLIO_IMAGE_URLS: Record<string, string> = {
   wireframe_single:
     'https://vmorqxhwnihibbjgfpuo.supabase.co/storage/v1/object/public/anushiya%20portfolio/cinevere%20img/wireframe%20paper%20sketch.jpeg',
   wireframe_final_website_design:
-    'https://vmorqxhwnihibbjgfpuo.supabase.co/storage/v1/object/public/anushiya%20portfolio/cinevere%20img/cineverse%20website%20front.jpeg',
+    'https://vmorqxhwnihibbjgfpuo.supabase.co/storage/v1/object/public/anushiya%20portfolio/cinevere%20img/cineversefront.jpeg',
 
   // SEO Profile (reserved for future updates)
   seo_snapshot_primary: '',

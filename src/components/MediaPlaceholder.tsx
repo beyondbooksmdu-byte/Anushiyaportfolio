@@ -40,6 +40,7 @@ interface ImageDimensions {
 }
 
 const STORAGE_PREFIX = 'anushiya_portfolio_img_';
+const BASE_STORAGE_PREFIX = 'anushiya_portfolio_base_';
 
 function renderPlaceholderEmblem(kind: PlaceholderKind) {
   const iconProps = {className: 'h-7 w-7 text-[#8C6D24]', strokeWidth: 1.5};
@@ -98,17 +99,31 @@ export default function MediaPlaceholder({
   const [urlDraft, setUrlDraft] = useState('');
 
   useEffect(() => {
+    const baseValue = configuredDefaultUrl || '';
     try {
       const saved = window.localStorage.getItem(`${STORAGE_PREFIX}${slotId}`);
+      const savedBase = window.localStorage.getItem(`${BASE_STORAGE_PREFIX}${slotId}`);
+
       if (
         saved &&
+        (savedBase === null || savedBase === baseValue) &&
         (saved.startsWith('https://') ||
           saved.startsWith('http://') ||
           saved.startsWith('data:image/'))
       ) {
-        setImageUrl(saved);
+        if (savedBase === null && baseValue && saved !== baseValue) {
+          // Code default was added/updated after an older local session: prefer the new code URL
+          window.localStorage.removeItem(`${STORAGE_PREFIX}${slotId}`);
+          setImageUrl(configuredDefaultUrl);
+        } else {
+          setImageUrl(saved);
+        }
         setImgError(false);
       } else {
+        if (saved && savedBase !== baseValue) {
+          window.localStorage.removeItem(`${STORAGE_PREFIX}${slotId}`);
+          window.localStorage.removeItem(`${BASE_STORAGE_PREFIX}${slotId}`);
+        }
         setImageUrl(configuredDefaultUrl);
         setImgError(false);
       }
@@ -150,6 +165,10 @@ export default function MediaPlaceholder({
         setUrlInputOpen(false);
         try {
           window.localStorage.setItem(`${STORAGE_PREFIX}${slotId}`, reader.result);
+          window.localStorage.setItem(
+            `${BASE_STORAGE_PREFIX}${slotId}`,
+            configuredDefaultUrl || ''
+          );
         } catch {
           // Ignore quota exceeded errors; still keep in state for current session
         }
@@ -171,6 +190,10 @@ export default function MediaPlaceholder({
     setUrlDraft('');
     try {
       window.localStorage.setItem(`${STORAGE_PREFIX}${slotId}`, trimmed);
+      window.localStorage.setItem(
+        `${BASE_STORAGE_PREFIX}${slotId}`,
+        configuredDefaultUrl || ''
+      );
     } catch {
       // Ignore storage errors
     }
@@ -183,6 +206,7 @@ export default function MediaPlaceholder({
     setImageUrl(configuredDefaultUrl);
     try {
       window.localStorage.removeItem(`${STORAGE_PREFIX}${slotId}`);
+      window.localStorage.removeItem(`${BASE_STORAGE_PREFIX}${slotId}`);
     } catch {
       // Ignore storage errors
     }
